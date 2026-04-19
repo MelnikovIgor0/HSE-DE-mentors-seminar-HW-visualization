@@ -1,0 +1,573 @@
+﻿{
+  "paragraphs": [
+    {
+      "text": "%pyspark\nfrom pyspark.sql import functions as F\nfrom pyspark.sql.types import *",
+      "user": "anonymous",
+      "dateUpdated": "2026-04-18T13:40:54+0000",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": []
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1776519649384_707251436",
+      "id": "paragraph_1776519649384_707251436",
+      "dateCreated": "2026-04-18T13:40:49+0000",
+      "dateStarted": "2026-04-18T13:40:54+0000",
+      "dateFinished": "2026-04-18T13:42:15+0000",
+      "status": "FINISHED",
+      "focus": true,
+      "$$hashKey": "object:1426"
+    },
+    {
+      "text": "%pyspark\n# Создание таблицы transactions_v2\ntx_raw = spark.read.csv(\n    's3a://homework-data-bucket/transactions_v2.csv',\n    header=True,\n    inferSchema=True\n)\ntx = tx_raw.withColumn(\n    'transaction_date',\n    F.to_date(F.col('transaction_date'))\n)\ntx.show()\ntx.printSchema()\ntx.write.mode('overwrite').saveAsTable('transactions_v2')\nprint(f\"Loaded: {tx.count()} rows\")",
+      "user": "anonymous",
+      "dateUpdated": "2026-04-18T13:53:35+0000",
+      "progress": 100,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+--------------+-------+-------+--------+----------------+--------+\n|transaction_id|user_id| amount|currency|transaction_date|is_fraud|\n+--------------+-------+-------+--------+----------------+--------+\n|         10001|    500|  250.0|     USD|      2023-03-10|       0|\n|         10002|    500|  300.5|     EUR|      2023-03-10|       1|\n|         10003|    501|  -10.0|     USD|      2023-03-10|       0|\n|         10004|    502|  400.0|     ???|      2023-03-10|       0|\n|         10005|    501|  120.5|     RUB|      2023-03-11|       1|\n|         10006|    503|  999.0|     USD|      2023-03-11|       0|\n|         10007|    504|    0.0|     USD|      2023-03-11|       1|\n|         10008|    504|  750.0|     EUR|      2023-03-11|       1|\n|         10009|    500| 275.25|     RUB|      2023-03-12|       0|\n|         10010|    500|  600.0|     USD|      2023-03-12|       1|\n|         10011|    505|   45.5|     GBP|      2023-03-12|       0|\n|         10012|    505|  -25.0|     USD|      2023-03-12|       1|\n|         10013|    506|9999.99|     USD|      2023-03-13|       1|\n|         10014|    506|  120.5|     EUR|      2023-03-13|       0|\n|         10015|    507|  500.0|     GBP|      2023-03-13|       1|\n|         10016|    507| 123.45|     ???|      2023-03-13|       0|\n|         10017|    508|    0.0|     RUB|      2023-03-14|       1|\n|         10018|    508|  450.0|     USD|      2023-03-14|       0|\n|         10019|    509| 1000.0|     EUR|      2023-03-14|       0|\n|         10020|    509|  -75.5|     RUB|      2023-03-14|       1|\n+--------------+-------+-------+--------+----------------+--------+\n\nroot\n |-- transaction_id: integer (nullable = true)\n |-- user_id: integer (nullable = true)\n |-- amount: double (nullable = true)\n |-- currency: string (nullable = true)\n |-- transaction_date: date (nullable = true)\n |-- is_fraud: integer (nullable = true)\n\nLoaded: 20 rows\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=13",
+              "$$hashKey": "object:1599"
+            },
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=14",
+              "$$hashKey": "object:1600"
+            },
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=15",
+              "$$hashKey": "object:1601"
+            },
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=16",
+              "$$hashKey": "object:1602"
+            },
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=17",
+              "$$hashKey": "object:1603"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1776519654517_1958746708",
+      "id": "paragraph_1776519654517_1958746708",
+      "dateCreated": "2026-04-18T13:40:54+0000",
+      "dateStarted": "2026-04-18T13:53:35+0000",
+      "dateFinished": "2026-04-18T13:53:38+0000",
+      "status": "FINISHED",
+      "$$hashKey": "object:1427"
+    },
+    {
+      "text": "%pyspark\n# Создание таблицы logs_v2\nlogs = spark.read.csv(\n    's3a://homework-data-bucket/logs_v2.txt',\n    header=True,\n    inferSchema=True,\n    sep=';'\n)\nlogs.show()\nlogs.write.mode('overwrite').saveAsTable('logs_v2')\nprint(f\"Loaded: {logs.count()} rows\")",
+      "user": "anonymous",
+      "dateUpdated": "2026-04-18T13:53:53+0000",
+      "progress": 100,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+------+--------------+-----------+--------------------+-------------------+\n|log_id|transaction_id|   category|             comment|      log_timestamp|\n+------+--------------+-----------+--------------------+-------------------+\n|     1|         10001|Electronics| User bought a phone|2023-03-10 14:26:00|\n|     2|         10002|     Travel|Flight ticket to ...|2023-03-10 14:31:00|\n|     3|         99999|     System|Unrelated transac...|2023-03-10 14:40:00|\n|     4|         10004|     System|  Weird currency ???|2023-03-10 15:15:00|\n|     5|         10006|Electronics|     Laptop purchase|2023-03-11 09:10:00|\n|     6|         10007|       Misc|Zero amount trans...|2023-03-11 10:11:00|\n|     7|         10010|Electronics|      Gaming console|2023-03-12 11:06:00|\n|     8|         11111|     System|No valid transact...|2023-03-14 08:55:00|\n|     9|         10010|Electronics|Gaming console ex...|2023-03-12 11:07:00|\n|    10|         10013|       Misc|Extra big sum tra...|2023-03-13 09:01:00|\n|    11|         11111|     System|Still no valid tr...|2023-03-14 08:56:00|\n|    12|         10014|Electronics|Laptop purchase w...|2023-03-13 09:06:00|\n|    13|         10015|      Other|Unexpected curren...|2023-03-13 09:11:00|\n|    14|         10020|       Misc|Negative sum chec...|2023-03-14 10:21:00|\n|    15|         99998|     System|  Random noise entry|2023-03-14 10:25:00|\n|    16|         10019|     Travel|   Flight to Europe?|2023-03-14 10:11:00|\n+------+--------------+-----------+--------------------+-------------------+\n\nLoaded: 16 rows\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=18",
+              "$$hashKey": "object:1961"
+            },
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=19",
+              "$$hashKey": "object:1962"
+            },
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=20",
+              "$$hashKey": "object:1963"
+            },
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=21",
+              "$$hashKey": "object:1964"
+            },
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=22",
+              "$$hashKey": "object:1965"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1776520191604_1486600925",
+      "id": "paragraph_1776520191604_1486600925",
+      "dateCreated": "2026-04-18T13:49:51+0000",
+      "dateStarted": "2026-04-18T13:53:53+0000",
+      "dateFinished": "2026-04-18T13:53:54+0000",
+      "status": "FINISHED",
+      "$$hashKey": "object:1428"
+    },
+    {
+      "text": "%pyspark\n# Аггрегация сумм только по \"хорошим\" валютам\nspark.sql(\"\"\"\n    SELECT\n        currency,\n        SUM(amount) AS total_amount\n    FROM transactions_v2\n    WHERE currency IN ('USD', 'EUR', 'RUB')\n    GROUP BY currency\n\"\"\").show()",
+      "user": "anonymous",
+      "dateUpdated": "2026-04-18T13:55:59+0000",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=24",
+              "$$hashKey": "object:2229"
+            },
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=25",
+              "$$hashKey": "object:2230"
+            },
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=26",
+              "$$hashKey": "object:2231"
+            },
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=27",
+              "$$hashKey": "object:2232"
+            },
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=28",
+              "$$hashKey": "object:2233"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1776520266298_974554609",
+      "id": "paragraph_1776520266298_974554609",
+      "dateCreated": "2026-04-18T13:51:06+0000",
+      "status": "FINISHED",
+      "$$hashKey": "object:1429",
+      "dateFinished": "2026-04-18T13:56:03+0000",
+      "dateStarted": "2026-04-18T13:55:59+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+--------+------------+\n|currency|total_amount|\n+--------+------------+\n|     RUB|      320.25|\n|     EUR|      2171.0|\n|     USD|    12263.99|\n+--------+------------+\n\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%pyspark\n# Аггрегация честных и фродовых трензакций\nspark.sql(\"\"\"\n    SELECT\n        is_fraud,\n        COUNT(*) AS tx_count,\n        SUM(amount) AS total_amount,\n        AVG(amount) AS avg_check\n    FROM transactions_v2\n    GROUP BY is_fraud\n\"\"\").show()",
+      "user": "anonymous",
+      "dateUpdated": "2026-04-18T14:14:58+0000",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=29",
+              "$$hashKey": "object:2429"
+            },
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=30",
+              "$$hashKey": "object:2430"
+            },
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=31",
+              "$$hashKey": "object:2431"
+            },
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=32",
+              "$$hashKey": "object:2432"
+            },
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=33",
+              "$$hashKey": "object:2433"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1776520516010_1549849023",
+      "id": "paragraph_1776520516010_1549849023",
+      "dateCreated": "2026-04-18T13:55:16+0000",
+      "status": "FINISHED",
+      "focus": true,
+      "$$hashKey": "object:1986",
+      "dateFinished": "2026-04-18T14:15:01+0000",
+      "dateStarted": "2026-04-18T14:14:58+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+--------+--------+------------+---------+\n|is_fraud|tx_count|total_amount|avg_check|\n+--------+--------+------------+---------+\n|       1|      10|    12170.49| 1217.049|\n|       0|      10|      3653.7|   365.37|\n+--------+--------+------------+---------+\n\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%pyspark\n# Аггрегация по датам\nspark.sql(\"\"\"\n    SELECT\n        transaction_date,\n        COUNT(*) AS tx_count,\n        SUM(amount) AS day_total,\n        AVG(amount) AS day_avg\n    FROM transactions_v2\n    GROUP BY transaction_date\n    ORDER BY transaction_date\n\"\"\").show()",
+      "user": "anonymous",
+      "dateUpdated": "2026-04-18T14:18:53+0000",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=45",
+              "$$hashKey": "object:2955"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1776521698356_1594092983",
+      "id": "paragraph_1776521698356_1594092983",
+      "dateCreated": "2026-04-18T14:14:58+0000",
+      "status": "FINISHED",
+      "focus": true,
+      "$$hashKey": "object:2257",
+      "dateFinished": "2026-04-18T14:18:56+0000",
+      "dateStarted": "2026-04-18T14:18:53+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+----------------+--------+---------+--------+\n|transaction_date|tx_count|day_total| day_avg|\n+----------------+--------+---------+--------+\n|      2023-03-10|       4|    940.5| 235.125|\n|      2023-03-11|       4|   1869.5| 467.375|\n|      2023-03-12|       4|   895.75|223.9375|\n|      2023-03-13|       4| 10743.94|2685.985|\n|      2023-03-14|       4|   1374.5| 343.625|\n+----------------+--------+---------+--------+\n\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%pyspark\n# Аггрегация по дням в дате\nspark.sql(\"\"\"\n    SELECT\n        DAY(transaction_date) AS day,\n        COUNT(*) AS tx_count,\n        SUM(amount) AS day_total,\n        AVG(amount) AS day_avg\n    FROM transactions_v2\n    GROUP BY DAY(transaction_date)\n    ORDER BY day\n\"\"\").show()",
+      "user": "anonymous",
+      "dateUpdated": "2026-04-18T14:19:06+0000",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=46",
+              "$$hashKey": "object:3062"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1776521754080_738209279",
+      "id": "paragraph_1776521754080_738209279",
+      "dateCreated": "2026-04-18T14:15:54+0000",
+      "status": "FINISHED",
+      "focus": true,
+      "$$hashKey": "object:2454",
+      "dateFinished": "2026-04-18T14:19:08+0000",
+      "dateStarted": "2026-04-18T14:19:06+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+---+--------+---------+--------+\n|day|tx_count|day_total| day_avg|\n+---+--------+---------+--------+\n| 10|       4|    940.5| 235.125|\n| 11|       4|   1869.5| 467.375|\n| 12|       4|   895.75|223.9375|\n| 13|       4| 10743.94|2685.985|\n| 14|       4|   1374.5| 343.625|\n+---+--------+---------+--------+\n\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%pyspark\n# К таблице с транзакциями подмердживаю число логов на транзакцию\nspark.sql(\"\"\"\n    SELECT\n        t.transaction_id,\n        t.amount,\n        t.currency,\n        t.is_fraud,\n        COUNT(l.log_id)  AS log_count\n    FROM transactions_v2 t\n    LEFT JOIN logs_v2 l ON t.transaction_id = l.transaction_id\n    GROUP BY t.transaction_id, t.amount, t.currency, t.is_fraud\n    ORDER BY log_count DESC\n\"\"\").show()",
+      "user": "anonymous",
+      "dateUpdated": "2026-04-18T14:31:33+0000",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=50",
+              "$$hashKey": "object:3227"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1776521946293_1012402187",
+      "id": "paragraph_1776521946293_1012402187",
+      "dateCreated": "2026-04-18T14:19:06+0000",
+      "status": "FINISHED",
+      "focus": true,
+      "$$hashKey": "object:2960",
+      "dateFinished": "2026-04-18T14:31:35+0000",
+      "dateStarted": "2026-04-18T14:31:33+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+--------------+-------+--------+--------+---------+\n|transaction_id| amount|currency|is_fraud|log_count|\n+--------------+-------+--------+--------+---------+\n|         10010|  600.0|     USD|       1|        2|\n|         10019| 1000.0|     EUR|       0|        1|\n|         10004|  400.0|     ???|       0|        1|\n|         10020|  -75.5|     RUB|       1|        1|\n|         10014|  120.5|     EUR|       0|        1|\n|         10015|  500.0|     GBP|       1|        1|\n|         10013|9999.99|     USD|       1|        1|\n|         10001|  250.0|     USD|       0|        1|\n|         10007|    0.0|     USD|       1|        1|\n|         10006|  999.0|     USD|       0|        1|\n|         10002|  300.5|     EUR|       1|        1|\n|         10003|  -10.0|     USD|       0|        0|\n|         10017|    0.0|     RUB|       1|        0|\n|         10016| 123.45|     ???|       0|        0|\n|         10008|  750.0|     EUR|       1|        0|\n|         10012|  -25.0|     USD|       1|        0|\n|         10011|   45.5|     GBP|       0|        0|\n|         10018|  450.0|     USD|       0|        0|\n|         10009| 275.25|     RUB|       0|        0|\n|         10005|  120.5|     RUB|       1|        0|\n+--------------+-------+--------+--------+---------+\n\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%pyspark\n# Топ категорий\nspark.sql(\"\"\"\n    SELECT\n        category,\n        COUNT(*) AS count\n    FROM logs_v2\n    GROUP BY category\n    ORDER BY count DESC\n\"\"\").show()",
+      "user": "anonymous",
+      "dateUpdated": "2026-04-18T14:35:34+0000",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "https://ui-c9qak4jukvnu7h22c7ae-rc1a-dataproc-d-lqh06u43o7es42e1-41333.dataproc-ui.yandexcloud.net/jobs/job?id=52",
+              "$$hashKey": "object:3377"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1776522237402_1714895026",
+      "id": "paragraph_1776522237402_1714895026",
+      "dateCreated": "2026-04-18T14:23:57+0000",
+      "status": "FINISHED",
+      "focus": true,
+      "$$hashKey": "object:3067",
+      "dateFinished": "2026-04-18T14:35:36+0000",
+      "dateStarted": "2026-04-18T14:35:34+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+-----------+-----+\n|   category|count|\n+-----------+-----+\n|Electronics|    5|\n|     System|    5|\n|       Misc|    3|\n|     Travel|    2|\n|      Other|    1|\n+-----------+-----+\n\n"
+          }
+        ]
+      }
+    }
+  ],
+  "name": "homework_visualization",
+  "id": "2MNRFPXF4",
+  "defaultInterpreterGroup": "spark",
+  "version": "0.9.0",
+  "noteParams": {},
+  "noteForms": {},
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": false,
+    "looknfeel": "default",
+    "personalizedMode": "false"
+  },
+  "info": {},
+  "path": "/homework_visualization"
+}
